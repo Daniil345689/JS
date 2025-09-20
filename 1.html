@@ -1,0 +1,25 @@
+function countLetterA(str) {
+  let count = 0;
+  for (let i = 0; i < str.length; i++) {
+    if (str.charAt(i).toLowerCase() === 'a') {
+      count++;
+    }
+  }
+  return count;
+}
+
+function getRow(firstRow, secondRow) {
+  const countFirstRow = countLetterA(firstRow);
+  const countSecondRow = countLetterA(secondRow);
+
+  if (countFirstRow > countSecondRow) {
+    return firstRow;
+  } else {
+    return secondRow;
+  }
+}
+
+const firstRow = 'Slow and steady wins the race';
+const secondRow = 'You can say that again';
+
+console.log(getRow(firstRow, secondRow));
